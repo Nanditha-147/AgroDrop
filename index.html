@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriDrop - Water Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>💧 AgriDrop</h1>
+    <p data-i18n="subtitle">Smart Agricultural Water Management</p>
+
+    <div class="language-box">
+        <label for="language" data-i18n="language">Select Language</label>
+        <select id="language" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+</header>
+
+<nav>
+    <a href="#home" data-i18n="home">Home</a>
+    <a href="#storage" data-i18n="storage">Water Storage</a>
+    <a href="#requirement" data-i18n="requirement">Water Needed</a>
+    <a href="#pump" data-i18n="pump">Pump Control</a>
+    <a href="#management" data-i18n="management">Water Usage</a>
+</nav>
+
+<section id="home" class="hero">
+    <h2 data-i18n="hero">Save Water. Grow Better.</h2>
+    <p data-i18n="welcome">Manage water easily and grow healthy crops.</p>
+</section>
+
+<section id="storage" class="section">
+    <h2 data-i18n="storageTitle">💧 Water Storage</h2>
+
+    <div class="card">
+        <h3 data-i18n="available">Available Water</h3>
+
+        <h2 id="tankLevel">500 Litres</h2>
+        <p id="tankPercentage">50% Available</p>
+
+        <div class="progress">
+            <div id="tankBar"></div>
+        </div>
+
+        <div class="tank-container">
+            <div class="tank">
+                <div class="tank-water" id="tankVisual"></div>
+            </div>
+            <p data-i18n="tankName">Water Storage Tank</p>
+        </div>
+
+        <label data-i18n="enterStored">Enter Stored Water (Litres)</label>
+        <input type="number" id="storedWater"
+               min="0" max="1000" value="500">
+
+        <button onclick="updateWater()" data-i18n="updateLevel">
+            Update Water Level
+        </button>
+    </div>
+</section>
+
+<section id="requirement" class="section">
+    <h2 data-i18n="cropTitle">🌱 Crop Water Requirement</h2>
+
+    <div class="card">
+        <label data-i18n="selectCrop">Select Crop</label>
+
+        <select id="crop">
+            <option value="rice" data-i18n="rice">Rice</option>
+            <option value="tomato" data-i18n="tomato">Tomato</option>
+            <option value="ragi" data-i18n="ragi">Ragi</option>
+            <option value="sugarcane" data-i18n="sugarcane">Sugarcane</option>
+        </select>
+
+        <label data-i18n="farmArea">Enter Farm Area (Square Metres)</label>
+        <input type="number" id="area" min="1" value="100">
+
+        <button onclick="calculateWater()" data-i18n="calculate">
+            Calculate Water Needed
+        </button>
+
+        <h3 id="waterResult" data-i18n="result">
+            Water requirement will appear here.
+        </h3>
+
+        <p data-i18n="estimateNote">
+            Water requirement is an estimate.
+        </p>
+    </div>
+</section>
+
+<section id="pump" class="section">
+    <h2 data-i18n="pumpTitle">⚙️ Pump Control</h2>
+
+    <div class="card">
+        <h3>
+            <span data-i18n="pumpStatusLabel">Pump Status:</span>
+            <span id="pumpStatus">OFF</span>
+        </h3>
+
+        <button onclick="pumpOn()" data-i18n="turnOn">Turn Pump ON</button>
+        <button onclick="pumpOff()" data-i18n="turnOff">Turn Pump OFF</button>
+
+        <p data-i18n="pumpNote">Control the irrigation pump easily.</p>
+    </div>
+</section>
+
+<section id="management" class="section">
+    <h2 data-i18n="managementTitle">📊 Water Management</h2>
+
+    <div class="card">
+        <h3 data-i18n="dailyUsage">Daily Water Usage</h3>
+
+        <label data-i18n="enterUsed">Enter Water Used Today (Litres)</label>
+        <input type="number" id="waterUsed" min="0" value="100">
+
+        <button onclick="updateUsage()" data-i18n="updateUsage">
+            Update Water Usage
+        </button>
+
+        <hr>
+
+        <h3 data-i18n="summary">Water Summary</h3>
+
+        <p><span data-i18n="storedLabel">Water Stored:</span>
+            <strong id="summaryStored">500 L</strong>
+        </p>
+
+        <p><span data-i18n="usedLabel">Water Used:</span>
+            <strong id="summaryUsed">100 L</strong>
+        </p>
+
+        <p><span data-i18n="remainingLabel">Water Remaining:</span>
+            <strong id="remainingWater">400 L</strong>
+        </p>
+
+        <h3 id="waterWarning" data-i18n="availableMessage">
+            Water supply is available.
+        </h3>
+
+        <p id="savingAdvice" data-i18n="savingMessage">
+            Use water carefully.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p data-i18n="footer">AgriDrop | Smart Water, Better Farming 💧</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
